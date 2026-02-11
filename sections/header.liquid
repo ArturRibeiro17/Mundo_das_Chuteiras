@@ -1,0 +1,107 @@
+<header role="banner" class="site-header sticky-top">
+
+  {%- comment -%} BARRA DE PROMOÇÃO (única parte acima do header) {%- endcomment -%}
+  <div class="top-promo text-center py-2">
+    <div class="container small fw-semibold">
+      {{ 'announcement.bulk_discount' | t | default: 'Compre 2 caixas ou mais e ganhe 10% de desconto' }}
+    </div>
+  </div>
+
+  {%- comment -%} UTIL BAR: LOGO | SEARCH | ATALHOS À DIREITA {%- endcomment -%}
+  <div class="util-bar py-3">
+    <div class="container d-flex align-items-center justify-content-between gap-3">
+
+      <!-- LOGO -->
+      <a href="{{ routes.root_url }}" class="d-inline-flex align-items-center brand-logo" aria-label="Home">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0718/6572/9195/files/LOGO-PRINCIPAL-CLARO.webp?v=1755179212"
+          alt="SKININK" height="44" width="176" loading="eager" class="img-fluid"
+          style="height:44px;width:auto">
+      </a>
+
+      <!-- SEARCH -->
+      <form action="{{ routes.search_url }}" method="get" role="search"
+            class="d-flex flex-grow-1 mx-3">
+        <div class="input-group search-wrap w-100">
+          <input class="form-control form-control-lg search-input"
+                 type="search" name="q"
+                 placeholder="{{ 'search.placeholder' | t }}"
+                 aria-label="{{ 'search.placeholder' | t }}">
+          <button class="btn btn-lg btn-search" type="submit" aria-label="{{ 'search.placeholder' | t }}">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- ATALHOS À DIREITA -->
+      <div class="d-flex align-items-center gap-4 text-nowrap">
+        <a href="/pages/support" class="shortcut d-none d-lg-inline-flex align-items-center">
+          <i class="bi bi-question-circle me-2"></i>
+          <span>{{ 'topbar.support' | t }}</span>
+        </a>
+
+        <a href="/pages/track-order" class="shortcut d-none d-lg-inline-flex align-items-center">
+          <i class="bi bi-truck me-2"></i>
+          <span>{{ 'topbar.track' | t }}</span>
+        </a>
+
+        <a href="{{ routes.account_url }}" class="shortcut d-none d-lg-inline-flex align-items-center">
+          <i class="bi bi-person me-2"></i>
+          <span>{{ 'topbar.account' | t }}</span>
+        </a>
+
+        <a href="{{ routes.cart_url }}" class="shortcut d-inline-flex align-items-center"
+           aria-label="{{ 'nav.cart' | t }}">
+          <i class="bi bi-bag me-2"></i>
+          <span>{{ 'nav.cart' | t }} ({{ cart.item_count }})</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} NAV BAR (categorias/menu principal) {%- endcomment -%}
+  <nav class="main-nav">
+    <div class="container">
+      <ul class="nav justify-content-start flex-wrap gap-3 py-2">
+        {%- assign menu = linklists['main-menu'] | default: navigation.main -%}
+        {%- for link in menu.links -%}
+          <li class="nav-item">
+            <a class="nav-link category-link" href="{{ link.url }}">{{ link.title }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<style>
+.site-header { background:#000; color:#fff; }
+
+/* Top bar branca */
+.top-promo { background:#fff; color:#000; font-weight:600; border-bottom:1px solid #ddd; }
+
+/* Barra logo + busca + atalhos */
+.util-bar { background:#000; }
+.brand-logo img { display:block; }
+.shortcut { color:#fff; opacity:.95; text-decoration:none; font-weight:500; }
+.shortcut:hover { opacity:1; text-decoration:none; }
+.shortcut .bi { font-size:1.1rem; line-height:1; }
+
+.search-wrap { border-radius:12px; overflow:hidden; }
+.search-input { background:#111; border:1px solid #222; color:#fff; padding:.8rem 1rem; border-right:0; }
+.search-input::placeholder { color:#bbb; }
+.btn-search { background:#1e1e1e; border:1px solid #222; color:#fff; }
+.btn-search:hover { background:#2a2a2a; }
+
+/* Menu categorias */
+.main-nav { background:#000; border-top:1px solid rgba(255,255,255,.08); }
+.category-link { color:#fff; opacity:.95; }
+.category-link:hover { opacity:1; text-decoration:underline; }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": []
+}
+{% endschema %}

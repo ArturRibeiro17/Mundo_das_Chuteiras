@@ -1,0 +1,128 @@
+<section class="page contact-page">
+  <div class="container">
+    <!-- Title -->
+    <h1 class="display-6 fw-bold text-center contact-title">Contact Us</h1>
+    <p class="text-center text-muted mb-5">Need to get in touch with us? Use one of the options below to contact us.</p>
+
+    <div class="row g-4">
+      <!-- LEFT COLUMN: FORM -->
+      <div class="col-12 col-lg-8">
+
+        {% form 'contact', id: 'ContactForm', class: 'needs-validation' %}
+          {% if form.posted_successfully? %}
+            <div class="alert alert-success mb-4" role="alert">
+              We have received your message. Thank you for contacting us!
+            </div>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="alert alert-danger mb-4" role="alert">
+              <strong>Please correct the highlighted fields:</strong>
+              <ul class="mb-0">
+                {% for field in form.errors %}
+                  <li>{{ field | capitalize }} — {{ form.errors.messages[field] }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">*Name:</label>
+            <input class="form-control form-control-lg" type="text" name="contact[name]" value="{{ form.name | default: customer.name }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Company:</label>
+            <input class="form-control" type="text" name="contact[company]" value="">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">*Email:</label>
+            <input class="form-control" type="email" name="contact[email]" value="{{ form.email | default: customer.email }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone:</label>
+            <input class="form-control" type="tel" name="contact[phone]" value="">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Subject:</label>
+            <input class="form-control" type="text" name="contact[subject]" value="">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">*Message:</label>
+            <textarea class="form-control" name="contact[body]" rows="6" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-dark btn-lg px-5">
+            SEND
+          </button>
+        {% endform %}
+
+      </div>
+
+      <!-- RIGHT COLUMN: INFORMATION -->
+      <div class="col-12 col-lg-4">
+        <div class="ps-lg-4">
+
+          <h5 class="fw-bold mb-3">Customer Service Center</h5>
+          {% if section.settings.phone_main != blank %}
+            <p class="mb-2">
+              <span class="d-inline-block me-2" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1v3.6a1 1 0 01-1 1A17.62 17.62 0 012 4a1 1 0 011-1h3.6a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.24 1.02z"/>
+                </svg>
+              </span>
+              <a class="text-decoration-none" href="tel:{{ section.settings.phone_main | replace: ' ', '' }}">
+                {{ section.settings.phone_main }}
+              </a>
+            </p>
+          {% endif %}
+
+          {% if section.settings.email != blank %}
+            <h6 class="fw-bold mt-4 mb-2">Email</h6>
+            <p class="mb-3">
+              Contact us through the email below:<br>
+              <a class="text-decoration-none" href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+            </p>
+          {% endif %}
+
+          <h6 class="fw-bold mt-4 mb-2">Company Information</h6>
+          <p class="mb-3">
+            {{ section.settings.company_name }}<br>
+            {% if section.settings.cnpj != blank %}Tax ID: {{ section.settings.cnpj }}{% endif %}
+          </p>
+
+          <h6 class="fw-bold mt-4 mb-2">Our Address</h6>
+          <p class="mb-3">
+            {{ section.settings.address | newline_to_br }}
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .contact-page .contact-title { margin-top: 2.25rem; margin-bottom: .5rem; }
+    .contact-page .form-label { color: #111; }
+  </style>
+</section>
+
+{% schema %}
+{
+  "name": "Page: Contact Us",
+  "settings": [
+    { "type": "text",  "id": "phone_main",   "label": "Main Phone", "default": "+1 (555) 123-4567" },
+    { "type": "text",  "id": "email",        "label": "Email", "default": "contact@example.com" },
+    { "type": "text",  "id": "company_name", "label": "Company Name", "default": "Example Company Ltd." },
+    { "type": "text",  "id": "cnpj",         "label": "Tax ID", "default": "00.000.000/0000-00" },
+    { "type": "textarea", "id": "address",   "label": "Address (multi-line)", "default": "Example Company\n123 Business Street\nCity, State\nPostal Code: 00000" }
+  ],
+  "presets": [
+    { "name": "Page: Contact Us" }
+  ]
+}
+{% endschema %}

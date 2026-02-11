@@ -1,0 +1,200 @@
+<footer class="bg-white border-top pt-5">
+  <div class="container">
+    <div class="row gy-4 align-items-start">
+
+
+      <!-- Col 1: Logo and Tagline -->
+      <div class="col-12 col-lg-4">
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo
+            | image_url: width: 160
+            | image_tag: alt: shop.name, loading: 'lazy', class: 'mb-3 footer-logo', widths: '80,120,160' }}
+        {% else %}
+          <div class="logo h5">{{ shop.name }}</div>
+        {% endif %}
+
+        {% if section.settings.tagline != blank %}
+          <p class="text-muted">{{ section.settings.tagline }}</p>
+        {% endif %}
+      </div>
+
+      <!-- Col 2: INSTITUTIONAL -->
+      <div class="col-6 col-lg-3">
+        <h5 class="fw-bold text-uppercase">INSTITUTIONAL</h5>
+        <ul class="list-unstyled mt-3">
+          {%- assign inst_menu = linklists.institucional -%}
+          {%- if inst_menu and inst_menu.links.size > 0 -%}
+            {%- for link in inst_menu.links -%}
+              <li class="mb-2">
+                <a class="text-decoration-none text-muted" href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- fallback -->
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/about">About Us</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/how-to-buy">How to Buy</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/security">Security</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/shipping">Shipping</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/payment">Payment</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/warranty">Warranty Period</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/returns">Returns & Exchanges</a></li>
+            <li class="mb-2"><a class="text-decoration-none text-muted" href="/pages/contact">Contact Us</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <!-- Col 3: CUSTOMER SERVICE -->
+      <div class="col-6 col-lg-3">
+        <h5 class="fw-bold text-uppercase">CUSTOMER SERVICE</h5>
+        <ul class="list-unstyled contact-list mt-3">
+
+          {% if section.settings.phone_main != blank %}
+          <li class="contact-item">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.36 11.36 0 003.56.57 1 1 0 011 1v3.6a1 1 0 01-1 1A17.62 17.62 0 012 4a1 1 0 011-1h3.6a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.24 1.02z"/>
+              </svg>
+            </span>
+            <div class="contact-text">
+              <div class="muted">Order by Phone</div>
+              <a class="strong text-decoration-none" href="tel:{{ section.settings.phone_main | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">
+                {{ section.settings.phone_main }}
+              </a>
+            </div>
+          </li>
+          {% endif %}
+
+          <!-- WhatsApp Support -->
+          <li class="contact-item">
+            <span class="icon whatsapp" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="currentColor">
+                <path d="M16 .4A15.6 15.6 0 0 0 .3 16.1c0 2.7.7 5.3 2 7.6L.1 31.9l8.4-2.2c2.2 1.2 4.8 1.8 7.4 1.8 8.6 0 15.6-7 15.6-15.6C31.5 7.5 24.5.4 16 .4zm0 28.3c-2.3 0-4.5-.6-6.5-1.7l-.5-.3-5 1.3 1.3-4.9-.3-.5a12.8 12.8 0 0 1-2-6.9c0-7.1 5.8-12.8 12.9-12.8S28.9 9.6 28.9 16.7c0 7.1-5.8 12-12.9 12z"/>
+                <path d="M24 19.3c-.4-.2-2.3-1.1-2.7-1.2-.3-.1-.6-.2-.9.2-.3.4-1 1.2-1.3 1.5-.2.3-.5.3-.9.1-.4-.2-1.5-.5-2.8-1.8-1-1-1.7-2.2-1.9-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.5-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.4-.8-.7-.7-1-.7h-.8c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.3 1.5 3.8 1.7 4.1c.2.3 2.9 4.5 7 6.1.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-1 2.5-1.9.3-.9.3-1.6.2-1.8-.1-.1-.4-.3-.8-.5z"/>
+              </svg>
+            </span>
+            <div class="contact-text">
+              <div class="muted group-title">Chat on WhatsApp</div>
+              <a class="text-decoration-none strong" href="https://wa.me/{{ section.settings.whats_att | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}" target="_blank">
+                {{ section.settings.whats_att }}
+              </a>
+            </div>
+          </li>
+
+          {% if section.settings.whats_sales != blank %}
+          <!-- WhatsApp Sales -->
+          <li class="contact-item">
+            <span class="icon whatsapp" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="currentColor">
+                <path d="M16 .4A15.6 15.6 0 0 0 .3 16.1c0 2.7.7 5.3 2 7.6L.1 31.9l8.4-2.2c2.2 1.2 4.8 1.8 7.4 1.8 8.6 0 15.6-7 15.6-15.6C31.5 7.5 24.5.4 16 .4zm0 28.3c-2.3 0-4.5-.6-6.5-1.7l-.5-.3-5 1.3 1.3-4.9-.3-.5a12.8 12.8 0 0 1-2-6.9c0-7.1 5.8-12.8 12.9-12.8S28.9 9.6 28.9 16.7c0 7.1-5.8 12-12.9 12z"/>
+                <path d="M24 19.3c-.4-.2-2.3-1.1-2.7-1.2-.3-.1-.6-.2-.9.2-.3.4-1 1.2-1.3 1.5-.2.3-.5.3-.9.1-.4-.2-1.5-.5-2.8-1.8-1-1-1.7-2.2-1.9-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.5-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.3-2.9-.4-.8-.7-.7-1-.7h-.8c-.3 0-.7.1-1.1.5s-1.4 1.4-1.4 3.3 1.5 3.8 1.7 4.1c.2.3 2.9 4.5 7 6.1.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.2-1 2.5-1.9.3-.9.3-1.6.2-1.8-.1-.1-.4-.3-.8-.5z"/>
+              </svg>
+            </span>
+            <div class="contact-text">
+              <div>Sales</div>
+              <a class="text-decoration-none strong" href="https://wa.me/{{ section.settings.whats_sales | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}" target="_blank">
+                {{ section.settings.whats_sales }}
+              </a>
+            </div>
+          </li>
+          {% endif %}
+
+          {% if section.settings.email != blank %}
+          <li class="contact-item">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            <div class="contact-text">
+              <div class="muted">Send us an Email</div>
+              <a class="strong link" href="mailto:{{ section.settings.email }}">
+                {{ section.settings.email }}
+              </a>
+            </div>
+          </li>
+          {% endif %}
+        </ul>
+
+        {% if section.settings.hours != blank %}
+          <hr class="contact-sep">
+          <div class="muted">OPENING HOURS</div>
+          <div class="strong">{{ section.settings.hours }}</div>
+        {% endif %}
+      </div>
+
+      <!-- Col 4: Payment + Seals -->
+      <div class="col-12 col-lg-2">
+        <h5 class="fw-bold">PAYMENT METHODS</h5>
+        {% if shop.enabled_payment_types != empty %}
+          <ul class="list-unstyled d-flex flex-wrap gap-2 m-0 mt-3">
+            {% for type in shop.enabled_payment_types %}
+              <li>
+                {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Engineered for Every Touch." },
+
+    { "type": "text", "id": "phone_main", "label": "Main Phone", "default": "+1 (555) 123-4567" },
+    { "type": "text", "id": "whats_att", "label": "WhatsApp (Support)", "default": "+1 (555) 123-4567" },
+    { "type": "text", "id": "whats_sales", "label": "WhatsApp (Sales)", "default": "+1 (555) 987-6543" },
+    { "type": "text", "id": "email", "label": "Email", "default": "contact@example.com" },
+    { "type": "text", "id": "hours", "label": "Opening Hours", "default": "Monday to Friday, 9:00 AM – 5:00 PM" }
+
+  ],
+  "blocks": [
+    {
+      "type": "payment",
+      "name": "Payment Icon (URL)",
+      "settings": [
+        { "type": "url", "id": "img", "label": "Payment image URL (https://...)" }
+      ]
+    },
+    {
+      "type": "seal",
+      "name": "Security Seal (URL)",
+      "settings": [
+        { "type": "url", "id": "img", "label": "Seal image URL (https://...)" }
+      ]
+    }
+  ],
+  "max_blocks": 40,
+  "presets": [
+    { "name": "Footer" }
+  ]
+}
+{% endschema %}
+
+<style>
+  /* Footer – Support with icons */
+  .contact-list { margin:0; padding:0; }
+  .contact-item { display:flex; gap:.75rem; padding:.5rem 0; align-items:flex-start; border-bottom:1px solid #eee; }
+  .contact-item:last-child { border-bottom:0; }
+  .contact-item .icon { flex:0 0 24px; width:24px; height:24px; color:#111; opacity:.9; margin-top:2px; }
+  .contact-item .icon.whatsapp { color:#000; } /* Black WhatsApp */
+  .contact-text { line-height:1.25; }
+  .contact-text .muted { color:#6c757d; font-size:.95rem; }
+  .contact-text .strong { font-weight:700; }
+  .contact-text .link { color:#111; text-decoration:none; }
+  .contact-text a, .contact-text a:visited { color:#111; text-decoration:none; }
+  .contact-text a:hover { text-decoration:underline; color:#111; }
+  .contact-sep { border-color:#eee; margin:.75rem 0 .5rem; }
+  .payment-icon {
+  width: 44px;
+  height: 28px;
+}
+</style>

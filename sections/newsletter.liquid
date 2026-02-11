@@ -1,0 +1,155 @@
+{% comment %}
+Global Newsletter (all pages) – one single form:
+- Before submit: black bar with the form
+- After successful submit: STEP 1 (confirmation) with SEND button
+- Clicking SEND: STEP 2 (final) appears without reloading
+- If duplicate: specific warning using form.errors
+{% endcomment %}
+
+<style>
+  /* Base */
+  .nl-confirm, .nl-final, .nl-dup { padding: 28px 0 10px; }
+  .nl-title { font-size: 40px; font-weight: 700; margin-bottom: 14px; }
+  .nl-text  { font-size: 20px; line-height: 1.6; color: #495057; }
+
+  /* Buttons */
+  .nl-btn   { background:#000; color:#fff; border:0; padding:.9rem 2rem; border-radius:.5rem; font-weight:800; display:inline-block; }
+  .nl-btn:hover { opacity:.9; }
+  /* Inverted button for dark sections */
+  .nl-btn--invert { background:#fff; color:#000; }
+  .nl-btn--invert:hover { opacity:.9; }
+
+  /* Initial bar (dark) */
+  .nl-bar { background:#000; color:#fff; padding: 28px 0; }
+  .nl-bar h3 { font-weight: 800; letter-spacing:.5px; text-transform: uppercase; margin:0 0 .25rem; }
+  .nl-bar p.sub { margin:0 0 1.25rem; opacity:.9; }
+  .nl-bar .form-control { height: 48px; border-radius:.5rem; }
+  .nl-bar .btn-cta { height:48px; border-radius:.5rem; font-weight:700; }
+  @media (max-width: 991px){ .nl-bar .btn-cta { margin-top:.5rem; } }
+
+  /* Make the confirmation / final / duplicate steps match the dark bar */
+  .nl-confirm, .nl-final, .nl-dup { background:#000; color:#fff; }
+  .nl-confirm .nl-title, .nl-final .nl-title, .nl-dup .nl-title { color:#fff; }
+  .nl-confirm .nl-text,  .nl-final .nl-text,  .nl-dup .nl-text  { color:rgba(255,255,255,.85); }
+</style>
+
+{% comment %} Single instance of 'customer' form {% endcomment %}
+{% form 'customer', id: 'NewsletterBar', class: 'nl-form' %}
+
+  {%- assign nl_name  = request.params['contact[first_name]'] | default: customer.first_name -%}
+  {%- assign nl_email = form.email | default: request.params['contact[email]'] | default: customer.email -%}
+
+  {%- comment -%} 1) Already subscribed (duplicate) {%- endcomment -%}
+  {% if form.errors and form.errors.size > 0 %}
+    <section class="nl-dup">
+      <div class="container">
+        <h2 class="nl-title">Newsletter Subscription</h2>
+        <p class="nl-text">
+          The email <strong>{{ nl_email }}</strong> is already registered in our database
+          to receive news and promotions.
+        </p>
+      </div>
+    </section>
+
+  {%- comment -%} 2) Submit OK → STEP 1 (Confirmation) {%- endcomment -%}
+  {% elsif form.posted_successfully? %}
+    <section class="nl-confirm" id="nl-confirm">
+      <div class="container">
+        <h2 class="nl-title">Newsletter Subscription</h2>
+        <p class="nl-text">
+          You subscribed with the email <strong id="nl-email-confirm">{{ nl_email }}</strong> to
+          receive our newsletter. To confirm your subscription, please click send.
+        </p>
+        <a href="#" id="nl-send"
+           class="nl-btn nl-btn--invert"
+           data-name="{{ nl_name | escape }}"
+           data-email="{{ nl_email | escape }}">SEND</a>
+      </div>
+    </section>
+
+  {%- comment -%} 3) Initial state → black bar with the form {%- endcomment -%}
+  {% else %}
+    <div class="nl-bar">
+      <div class="container">
+        <div class="row gy-3 align-items-center">
+          <div class="col-12 col-lg-4">
+            <h3>SIGN UP FOR OUR NEWSLETTER</h3>
+            <p class="sub">and receive updates and promotions</p>
+          </div>
+
+          <div class="col-12 col-lg-8">
+            <div class="row g-2 align-items-center">
+              <input type="hidden" name="contact[tags]" value="newsletter">
+
+              <div class="col-12 col-md-4">
+                <input class="form-control"
+                       type="text"
+                       name="contact[first_name]"
+                       placeholder="Your name"
+                       required>
+              </div>
+
+              <div class="col-12 col-md-5">
+                <input class="form-control"
+                       type="email"
+                       name="contact[email]"
+                       placeholder="Your email"
+                       required>
+              </div>
+
+              <div class="col-12 col-md-3">
+                <button class="btn btn-outline-light w-100 btn-cta" type="submit">SUBSCRIBE</button>
+              </div>
+            </div>
+
+            {% if form.errors %}
+              <div class="text-warning small mt-2">
+                {{ form.errors | default_errors }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endform %}
+
+{% comment %} STEP 2 – Final message (shown after clicking SEND) {% endcomment %}
+<section class="nl-final" id="nl-final" style="display:none">
+  <div class="container">
+    <h2 class="nl-title">Newsletter Subscription</h2>
+    <p class="nl-text">
+      Dear <strong id="nl-name"></strong>, thank you for subscribing with the email
+      <strong id="nl-email"></strong> to receive our newsletter. Please confirm your
+      subscription through the email you will receive shortly. Just click the link in
+      the message and your subscription will be confirmed. Your Store thanks you.
+    </p>
+    <div class="text-center my-4">
+      <a href="/" class="nl-btn nl-btn--invert">RETURN TO<br>HOMEPAGE</a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  // Only exists when the form was posted successfully (STEP 1)
+  var btn = document.getElementById('nl-send');
+  if (!btn) return;
+
+  var s1  = document.getElementById('nl-confirm');
+  var s2  = document.getElementById('nl-final');
+  var nm  = document.getElementById('nl-name');
+  var em  = document.getElementById('nl-email');
+
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (nm) nm.textContent = (this.dataset.name  || '').trim();
+    if (em) em.textContent = (this.dataset.email || '').trim();
+    if (s1) s1.style.display = 'none';
+    if (s2) s2.style.display = '';
+    try {
+      window.scrollTo({ top: s2.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+    } catch (err) {}
+  });
+})();
+</script>

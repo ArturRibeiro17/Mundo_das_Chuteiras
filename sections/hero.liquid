@@ -1,0 +1,72 @@
+{% comment %}
+Hero section with YouTube background video (no overlay by default)
+- Parses video ID from a full URL or a plain ID
+- Hides overlay text unless "Show overlay text" is enabled
+{% endcomment %}
+
+<section class="hero-video" aria-label="Hero video">
+  <div class="video-background">
+    {%- assign raw = section.settings.youtube_url | default: 'https://youtu.be/PRjRdNPfA6M?si=KYaiPVpRh6YaO6de' -%}
+    {%- assign vid = '' -%}
+    {%- if raw contains 'v=' -%}
+      {%- assign vid = raw | split: 'v=' | last | split: '&' | first -%}
+    {%- else -%}
+      {%- assign vid = raw | split: '/' | last | split: '?' | first -%}
+    {%- endif -%}
+
+    <iframe
+      src="https://www.youtube.com/embed/{{ vid }}?autoplay=1&mute=1&loop=1&playlist={{ vid }}&controls=0&modestbranding=1&rel=0&fs=0"
+      title="Background video"
+      frameborder="0"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+
+  {% if section.settings.show_overlay %}
+    <div class="overlay-content">
+      {% if section.settings.title != blank %}
+        <h1 class="display-3 fw-bold">{{ section.settings.title }}</h1>
+      {% endif %}
+      {% if section.settings.subtitle != blank %}
+        <p class="lead">{{ section.settings.subtitle }}</p>
+      {% endif %}
+      {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+        <a href="{{ section.settings.button_link }}" class="btn btn-light btn-lg mt-3">
+          {{ section.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<style>
+.hero-video { position: relative; width: 100%; height: 100vh; overflow: hidden; }
+.video-background { position: absolute; inset: 0; overflow: hidden; z-index: 1; }
+.video-background iframe {
+  position: absolute; top: 50%; left: 50%;
+  width: 120%; height: 120%; transform: translate(-50%, -50%);
+  pointer-events: none; border: 0;
+}
+.hero-video::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.3); z-index: 1; }
+/* Overlay (only if enabled) */
+.overlay-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  color: #fff; text-align: center; z-index: 2; padding: 1rem; }
+</style>
+
+{% schema %}
+{
+  "name": "Hero with Video",
+  "settings": [
+    { "type": "text", "id": "youtube_url", "label": "YouTube URL or ID", "default": "https://youtu.be/PRjRdNPfA6M?si=KYaiPVpRh6YaO6de" },
+    { "type": "checkbox", "id": "show_overlay", "label": "Show overlay text", "default": false },
+    { "type": "text", "id": "title", "label": "Title", "default": "WE SHOP" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Tattoo Art Company" },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Learn More" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [
+    { "name": "Hero with Video" }
+  ]
+}
+{% endschema %}

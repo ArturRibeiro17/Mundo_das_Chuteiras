@@ -1,0 +1,171 @@
+<section class="section-instagram py-5">
+  <div class="container">
+
+    {% if section.settings.title != blank %}
+      <h2 class="insta-title text-center mb-4">
+        {{ section.settings.title }}
+        {% if section.settings.handle != blank %}
+          <span class="insta-handle">@{{ section.settings.handle }}</span>
+        {% endif %}
+      </h2>
+    {% endif %}
+
+    {% assign fallback_post = 'https://www.instagram.com/p/DT6_QgMF_kU/?img_index=1' %}
+
+    <div class="insta-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'post' and block.settings.image != blank %}
+
+          {% assign link = block.settings.link_url %}
+          {% if link == blank %}
+            {% assign link = section.settings.default_post_url %}
+          {% endif %}
+          {% if link == blank %}
+            {% assign link = fallback_post %}
+          {% endif %}
+
+          <a
+            href="{{ link }}"
+            class="insta-card"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              src="{{ block.settings.image | image_url: width: 600 }}"
+              alt="Instagram post"
+              loading="lazy"
+              width="600"
+              height="600"
+            >
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.profile_url != blank and section.settings.cta_text != blank %}
+      <div class="text-center mt-4">
+        <a class="btn-insta" href="{{ section.settings.profile_url }}" target="_blank" rel="noopener">
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+/* BASE */
+.section-instagram { background: #fff; }
+.section-instagram .insta-title { font-weight: 800; letter-spacing: .2px; color: #3a4756; }
+.section-instagram .insta-handle { font-weight: 800; color: #3a4756; }
+
+/* GRID (6 squares) */
+.section-instagram .insta-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  justify-items: center;
+}
+
+/* CARD */
+.section-instagram .insta-card {
+  width: 100%;
+  max-width: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.section-instagram .insta-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+}
+
+/* IMAGE (perfect square) */
+.section-instagram .insta-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+/* BUTTON */
+.section-instagram .btn-insta {
+  display: inline-block;
+  padding: .8rem 1.4rem;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid #222;
+}
+.section-instagram .btn-insta:hover { filter: brightness(1.15); }
+
+/* RESPONSIVE */
+@media (max-width: 1200px) { .section-instagram .insta-grid { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 992px)  { .section-instagram .insta-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 768px)  { .section-instagram .insta-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 576px)  { .section-instagram .insta-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+</style>
+
+{% schema %}
+{
+  "name": "Instagram (manual)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Follow on Instagram"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Username (without @)",
+      "default": "MundoDasChuteiras._"
+    },
+    {
+      "type": "url",
+      "id": "profile_url",
+      "label": "Instagram profile URL"
+    },
+    {
+      "type": "url",
+      "id": "default_post_url",
+      "label": "Default Instagram post link (used if block has no link)"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Button text",
+      "default": "See more on Instagram"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Square",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image (upload)"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Instagram post link (optional)"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Instagram (manual)"
+    }
+  ]
+}
+{% endschema %}

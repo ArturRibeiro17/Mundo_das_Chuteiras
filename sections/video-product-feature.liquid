@@ -1,0 +1,152 @@
+{%- comment -%}
+Section: Video + Product (YouTube header + Subscribe CTA)
+{%- endcomment -%}
+
+<section class="video-product-feature py-5">
+  <div class="container">
+
+    {%- comment -%} HEADER {%- endcomment -%}
+    {% assign hdr_title    = section.settings.title | default: 'Mundo das Chuteiras' %}
+    {% assign hdr_subtitle = section.settings.subtitle | default: 'Example' %}
+    {% assign hdr_cta      = section.settings.subscribe_text | default: 'Subscribe' %}
+    
+
+    <div class="section-head d-flex align-items-center justify-content-between mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <!-- YouTube Badge -->
+        <span class="yt-badge" aria-hidden="true">
+          <svg width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <rect x="0" y="0" width="28" height="20" rx="4" fill="#FF0033"/>
+            <path d="M11 5.5L19 10L11 14.5V5.5Z" fill="white"/>
+          </svg>
+        </span>
+
+        <div class="text-white">
+          {% if hdr_title != blank %}<h2 class="h3 mb-0">{{ hdr_title }}</h2>{% endif %}
+          {% if hdr_subtitle != blank %}<p class="mb-0 opacity-75 small">{{ hdr_subtitle }}</p>{% endif %}
+        </div>
+      </div>
+
+      {% if section.settings.channel_url != blank %}
+        <a class="subscribe-cta" href="{{ section.settings.channel_url }}" target="_blank" rel="noopener">
+          {{ hdr_cta }}
+        </a>
+      {% endif %}
+    </div>
+    {%- comment -%} /HEADER {%- endcomment -%}
+
+    <div class="row g-4 align-items-start">
+      {%- comment -%} VIDEO (LEFT) {%- endcomment -%}
+      <div class="col-12 col-lg-8">
+        <div class="ratio ratio-16x9 rounded-3 overflow-hidden video-wrap">
+          {%- assign raw = section.settings.youtube_url -%}
+          {%- assign video_id = '' -%}
+          {%- if raw contains 'v=' -%}
+            {%- assign video_id = raw | split: 'v=' | last | split: '&' | first -%}
+          {%- else -%}
+            {%- assign video_id = raw | split: '/' | last | split: '?' | first -%}
+          {%- endif -%}
+          {%- if video_id != blank -%}
+            <iframe
+              src="https://www.youtube.com/embed/{{ video_id }}?autoplay=0&mute=0&playsinline=1&controls=1&rel=0&modestbranding=1"
+              title="{{ hdr_title | default: 'Video' }}"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+              class="w-100 h-100 border-0"
+            ></iframe>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} PRODUCT (RIGHT) {%- endcomment -%}
+      <div class="col-12 col-lg-4">
+        {% assign product_obj = section.settings.product %}
+        {% if product_obj == blank and section.settings.product != blank %}
+          {% assign product_obj = all_products[section.settings.product] %}
+        {% endif %}
+
+        {% if product_obj %}
+          {% assign main  = product_obj.featured_image %}
+          {% assign hover = product_obj.images[1] %}
+
+          {%- comment -%} SAFE ratio calc (no ternary) {%- endcomment -%}
+          {% assign ratio_percent = 133.333 %}
+          {% if main and main.width and main.width > 0 %}
+            {% assign ratio_percent = main.height | times: 100.0 | divided_by: main.width %}
+          {% endif %}
+
+          <a href="{{ product_obj.url }}" class="d-block product-card text-decoration-none">
+            <!-- Media -->
+            <div class="media-wrap" style="--ratio: {{ ratio_percent }}%;">
+              {% if main %}
+                <img
+                  src="{{ main | image_url: width: 1000 }}"
+                  alt="{{ main.alt | default: product_obj.title | escape }}"
+                  class="media-img default-img"
+                  loading="lazy"
+                  width="1000"
+                  height="{{ main.height | times: 1000 | divided_by: main.width }}"
+                >
+              {% endif %}
+              {% if hover %}
+                <img
+                  src="{{ hover | image_url: width: 1000 }}"
+                  alt="{{ hover.alt | default: product_obj.title | escape }}"
+                  class="media-img hover-img"
+                  loading="lazy"
+                  width="1000"
+                  height="{{ hover.height | times: 1000 | divided_by: hover.width }}"
+                >
+              {% endif %}
+            </div>
+
+            <!-- Info with WHITE background -->
+            <div class="info-wrap">
+              <h3 class="h6 mb-1">{{ product_obj.title }}</h3>
+              <p class="mb-0 fw-bold">{{ product_obj.price | money }}</p>
+            </div>
+          </a>
+        {% else %}
+          <p class="text-white">Select a product in the section settings.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.video-product-feature { background:#000; }
+/* Header */
+.section-head .yt-badge{ display:inline-flex; align-items:center; justify-content:center; width:28px; height:20px; flex:0 0 28px; }
+.section-head .subscribe-cta{ display:inline-flex; align-items:center; gap:.5rem; padding:.55rem 1rem; border-radius:999px; background:#ffffff; color:#111 !important; border:1px solid #ffffff; font-weight:600; text-decoration:none; transition:all .2s ease-in-out; }
+.section-head .subscribe-cta:hover{ background:#FF0033; border-color:#FF0033; color:#fff !important; }
+/* Card base */
+.product-card{ background:transparent; border-radius:12px; overflow:hidden; transition:transform .28s ease, box-shadow .28s ease; }
+.product-card:hover{ transform:scale(1.03); box-shadow:0 14px 28px rgba(0,0,0,.35); }
+/* Media wrapper */
+.product-card .media-wrap{ position:relative; width:100%; background:#e6e6e6; border-radius:12px 12px 0 0; overflow:hidden; }
+.product-card .media-wrap::before{ content:""; display:block; padding-top:var(--ratio,133.333%); }
+.product-card .media-wrap .media-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:transparent; transition:opacity .28s ease; }
+.product-card .default-img{ opacity:1; } .product-card .hover-img{ opacity:0; }
+.product-card:hover .hover-img{ opacity:1; } .product-card:hover .default-img{ opacity:0; }
+/* Info: white background */
+.product-card .info-wrap{ background:#fff !important; color:#111 !important; padding:14px 16px; border-radius:0 0 12px 12px; box-shadow:0 8px 18px rgba(0,0,0,.15); }
+.product-card .info-wrap h3, .product-card .info-wrap p{ color:inherit !important; }
+</style>
+
+{% schema %}
+{
+  "name": "Video + Product",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Mundo das Chuteiras" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Example" },
+    { "type": "url",  "id": "youtube_url", "label": "YouTube video URL" },
+    { "type": "product", "id": "product", "label": "Select product" },
+    { "type": "url",  "id": "channel_url", "label": "YouTube channel URL" },
+    { "type": "text", "id": "subscribe_text", "label": "Subscribe button text", "default": "Subscribe" }
+  ],
+  "presets": [{ "name": "Video + Product" }]
+}
+{% endschema %}

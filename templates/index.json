@@ -1,0 +1,126 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "custom_css": [
+        "/* Hide hero button */.hero a.btn,.hero .btn,.hero .btn-dark,.hero .btn-primary {display: none !important;}"
+      ],
+      "settings": {
+        "youtube_url": "https://youtu.be/PRjRdNPfA6M?si=KYaiPVpRh6YaO6de",
+        "show_overlay": false,
+        "title": "",
+        "subtitle": "",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "collections_banner_hzqXRT": {
+      "type": "collections-banner",
+      "name": "Collections Banner",
+      "settings": {}
+    },
+    "featured_collection_3NemjW": {
+      "type": "featured-collection",
+      "name": "Collection Grid",
+      "settings": {
+        "collection": "frontpage",
+        "heading": "FEATURED PRODUCTS",
+        "limit": 10,
+        "columns": "4",
+        "show_badges": true,
+        "show_stars": true
+      }
+    },
+    "video_product_feature_NXEN3z": {
+      "type": "video-product-feature",
+      "name": "Video + Product",
+      "settings": {
+        "title": "Mundo das Chuteiras",
+        "subtitle": "Example",
+        "youtube_url": "https://youtu.be/H-xT0g1M5Y8?si=cYKviUTidw5uxCCX",
+        "product": "cartucho-fine-line",
+        "channel_url": "https://www.youtube.com/@MundoDasChuteiras",
+        "subscribe_text": "Subscribe"
+      }
+    },
+    "instagram_JaW3Qx": {
+      "type": "instagram",
+      "blocks": {
+        "post_XmW6KV": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPTImage26dejan.de2026_01_21_47.png",
+            "link_url": "https://www.instagram.com/p/DT9d1_OF5hp/?img_index=1"
+          }
+        },
+        "post_BFmkcq": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPTImage19dejan.de2026_23_10_09.png",
+            "link_url": "https://www.instagram.com/p/DT9c2oIF87Y/?img_index=1"
+          }
+        },
+        "post_VUVjUX": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPTImage19dejan.de2026_23_13_45.png",
+            "link_url": "https://www.instagram.com/p/DT9c8LLl6GO/?img_index=1"
+          }
+        },
+        "post_BUUAW3": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_14_de_jan._de_2026_21_46_19_899f56a2-1bfe-4090-a16b-2f8fd2084632.png",
+            "link_url": "https://www.instagram.com/p/DT67Nthlzkd/?img_index=1"
+          }
+        },
+        "post_ieqTbQ": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPTImage19dejan.de2026_23_16_29.png",
+            "link_url": "https://www.instagram.com/p/DT9dDWal3q3/?img_index=1"
+          }
+        },
+        "post_9QzyEN": {
+          "type": "post",
+          "settings": {
+            "image": "shopify://shop_images/ChatGPT_Image_19_de_jan._de_2026_23_05_26.png",
+            "link_url": "https://www.instagram.com/p/DT6_QgMF_kU/?img_index=1"
+          }
+        }
+      },
+      "block_order": [
+        "post_XmW6KV",
+        "post_BFmkcq",
+        "post_VUVjUX",
+        "post_BUUAW3",
+        "post_ieqTbQ",
+        "post_9QzyEN"
+      ],
+      "name": "Instagram (manual)",
+      "settings": {
+        "title": "Follow on Instagram",
+        "handle": "MundoDasChuteiras._",
+        "profile_url": "https://www.instagram.com/mundodaschuteiras._/",
+        "default_post_url": "",
+        "cta_text": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "collections_banner_hzqXRT",
+    "featured_collection_3NemjW",
+    "video_product_feature_NXEN3z",
+    "instagram_JaW3Qx"
+  ]
+}

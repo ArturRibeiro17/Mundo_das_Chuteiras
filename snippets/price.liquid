@@ -1,0 +1,39 @@
+{%- comment -%}
+  Universal price snippet
+  Parâmetros aceitos:
+  - price / line_price  (valores em centavos)
+  - v (variant)         [opcional]
+  - product             [opcional]
+  - compare_at_price    [opcional]
+  - show_code: true/false (exibe ISO da moeda: USD, CAD, BRL)
+{%- endcomment -%}
+
+{%- assign code = localization.country.currency.iso_code | default: shop.currency -%}
+{%- assign show_code = show_code | default: false -%}
+
+{%- assign amount =
+  price
+  | default: line_price
+  | default: v.price
+  | default: product.selected_or_first_available_variant.price
+-%}
+
+{%- assign compare =
+  compare_at_price
+  | default: v.compare_at_price
+  | default: product.compare_at_price_max
+-%}
+
+{%- if amount == blank -%}
+  <span class="price">—</span>
+{%- else -%}
+  <span class="price">
+    {{ amount | money }}{% if show_code %} <span class="currency-code">{{ code }}</span>{% endif %}
+  </span>
+
+  {%- if compare and compare > amount -%}
+    <span class="old-price">
+      {{ compare | money }}{% if show_code %} <span class="currency-code">{{ code }}</span>{% endif %}
+    </span>
+  {%- endif -%}
+{%- endif -%}

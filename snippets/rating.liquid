@@ -1,0 +1,36 @@
+{%- comment -%} Robust star rating with half-star and a11y {%- endcomment -%}
+{%- assign rating_raw = product.metafields.reviews.rating | default: product.metafields.reviews.rating.value -%}
+{%- assign rating = rating_raw | default: 0 -%}
+{%- assign count  = product.metafields.reviews.rating_count | default: 0 -%}
+
+{%- comment -%} Round to nearest 0.5 without floats in comparisons {%- endcomment -%}
+{%- assign score_x2 = rating | times: 2 | round -%}
+{%- if score_x2 < 0 -%}{% assign score_x2 = 0 %}{% endif -%}
+{%- if score_x2 > 10 -%}{% assign score_x2 = 10 %}{% endif -%}
+
+<div class="rating d-flex align-items-center gap-1"
+     role="img"
+     aria-label="{{ rating | round: 1 }} out of 5 stars ({{ count }} reviews)">
+  {% for i in (1..5) %}
+    {% assign full_threshold = i | times: 2 %}
+    {% assign half_threshold = full_threshold | minus: 1 %}
+    {% if score_x2 >= full_threshold %}
+      <i class="bi bi-star-fill" aria-hidden="true"></i>
+    {% elsif score_x2 == half_threshold %}
+      <i class="bi bi-star-half" aria-hidden="true"></i>
+    {% else %}
+      <i class="bi bi-star" aria-hidden="true"></i>
+    {% endif %}
+  {% endfor %}
+  <small class="text-muted ms-1">({{ count }})</small>
+</div>
+
+{%- comment -%} SEO microdata (hidden) {%- endcomment -%}
+{% if count > 0 %}
+  <div itemprop="aggregateRating" itemscope itemtype="http://schema.org/AggregateRating" class="visually-hidden">
+    <meta itemprop="ratingValue" content="{{ rating | round: 1 }}">
+    <meta itemprop="reviewCount" content="{{ count }}">
+    <meta itemprop="bestRating" content="5">
+    <meta itemprop="worstRating" content="0">
+  </div>
+{% endif %}

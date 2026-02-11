@@ -1,0 +1,244 @@
+<section class="container my-4">
+  <div class="row g-4">
+
+    {%- comment -%} ------------------- LEFT COLUMN: GALLERY ------------------- {%- endcomment -%}
+    <div class="col-md-6">
+      {% if product.featured_image %}
+      <div class="row">
+
+        {%- comment -%} Thumbnails {%- endcomment -%}
+        <div class="col-2">
+          {% for image in product.images %}
+            {%- assign small_url  = image | image_url: width: 200 -%}
+            {%- assign large_url  = image | image_url: width: 1400 -%}
+            {%- assign w = image.width  | default: 1400 -%}
+            {%- assign h = image.height | default: 1400 -%}
+
+            <img
+              class="img-thumbnail mb-2 thumb-image{% if forloop.first %} active{% endif %}"
+              src="{{ small_url }}"
+              width="200"
+              height="{{ 200 | divided_by: w | times: h | round }}"
+              data-index="{{ forloop.index0 }}"
+              data-large="{{ large_url }}"
+              alt="{{ image.alt | default: product.title | escape }}"
+              style="cursor:pointer;"
+            >
+          {% endfor %}
+        </div>
+
+        {%- comment -%}
+          Main image => CAROUSEL with fixed aspect ratio.
+          We use the featured image ratio to “lock” the display area.
+        {%- endcomment -%}
+        <div class="col-10">
+          {%- assign feat = product.featured_image -%}
+          {%- assign mw   = feat.width  | default: 1400 -%}
+          {%- assign mh   = feat.height | default: 1400 -%}
+          {%- assign ratio_percent = mh | times: 100.0 | divided_by: mw -%}
+
+          <div class="zoom-container border rounded position-relative">
+            <!-- Aspect ratio box -->
+            <div class="ratio-box" style="position:relative; width:100%; padding-top: {{ ratio_percent }}%;">
+              <!-- Carousel fills the box -->
+              <div id="productCarousel" class="carousel slide carousel-main" data-bs-ride="false"
+                   style="position:absolute; inset:0;">
+                <div class="carousel-inner h-100">
+                  {% for image in product.images %}
+                    {%- assign large_url = image | image_url: width: 1400 -%}
+                    {%- assign iw = image.width  | default: 1400 -%}
+                    {%- assign ih = image.height | default: 1400 -%}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %} h-100">
+                      <img
+                        class="d-block w-100 h-100 main-carousel-img"
+                        src="{{ large_url }}"
+                        width="{{ iw }}"
+                        height="{{ ih }}"
+                        alt="{{ image.alt | default: product.title | escape }}"
+                        style="object-fit:contain; transform-origin:center center; transition:transform 0.2s ease;"
+                      >
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {%- comment -%} ------------------- RIGHT COLUMN: INFORMATION ------------------- {%- endcomment -%}
+    <div class="col-md-6">
+      <h1 class="h3">{{ product.title }}</h1>
+
+      {%- render 'badges',  product: product -%}
+      {%- render 'rating',  product: product -%}
+      {%- render 'price',   product: product -%}
+
+      {%- comment -%} Description with English fallback (metafield) {%- endcomment -%}
+      {% assign _desc = product.description %}
+      {% if request.locale.iso_code == 'en' %}
+        {% assign _desc_en = product.metafields.custom.description_en | default: product.metafields.global.description_en %}
+        {% if _desc_en != blank %}{% assign _desc = _desc_en %}{% endif %}
+      {% endif %}
+      <div class="mb-3">{{ _desc }}</div>
+
+      <!--  FIXED PRODUCT FORM (variant/size works correctly) -->
+      <form method="post" action="/cart/add" id="product-form-{{ section.id }}">
+        {% unless product.has_only_default_variant %}
+          {% for option in product.options_with_values %}
+            {%- assign _label = option.name -%}
+            {%- assign _lname = option.name | downcase -%}
+            {%- if _lname contains 'tamanho' -%}{%- assign _label = 'Size' -%}
+            {%- elsif _lname == 'cor' -%}{%- assign _label = 'Color' -%}
+            {%- elsif _lname contains 'modelo' -%}{%- assign _label = 'Model' -%}{%- endif -%}
+
+            <label class="form-label">{{ _label }}</label>
+
+            <select
+              class="form-select mb-3 js-option"
+              name="options[{{ option.name }}]"
+              data-option-index="{{ forloop.index0 }}">
+              {% for value in option.values %}
+                <option value="{{ value | escape }}">{{ value }}</option>
+              {% endfor %}
+            </select>
+          {% endfor %}
+        {% endunless %}
+
+        <!-- THIS is what was wrong before: id must match selected variant -->
+        <input type="hidden" name="id" id="variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <button class="btn btn-dark" id="add-to-cart-btn" type="submit">
+          Add to cart
+        </button>
+      </form>
+
+      <div class="mt-3">
+        {% if product.available %}
+          <small class="text-success">{{ 'product.in_stock' | t }}</small>
+        {% else %}
+          <small class="text-danger">{{ 'product.out_of_stock' | t }}</small>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Highlight active thumbnail */
+  .thumb-image.active {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+  }
+
+  /* Ensure carousel fills the aspect-ratio box */
+  .carousel-main,
+  .carousel-main .carousel-inner,
+  .carousel-main .carousel-item {
+    height: 100%;
+  }
+
+  .carousel-main img.main-carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Bootstrap Carousel
+  const carouselEl = document.getElementById('productCarousel');
+  const carousel   = new bootstrap.Carousel(carouselEl, { interval: false, ride: false, wrap: true });
+
+  const thumbs        = document.querySelectorAll('.thumb-image');
+  const zoomContainer = document.querySelector('.zoom-container');
+  let currentImg      = carouselEl.querySelector('.carousel-item.active img');
+
+  function updateActiveThumb(index) {
+    thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+  }
+
+  function bindZoom() {
+    if (!zoomContainer || !currentImg) return;
+    zoomContainer.onmousemove = function (e) {
+      const rect = zoomContainer.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top)  / rect.height) * 100;
+      currentImg.style.transformOrigin = `${x}% ${y}%`;
+      currentImg.style.transform = "scale(2)";
+    };
+    zoomContainer.onmouseleave = function () {
+      currentImg.style.transform = "scale(1)";
+    };
+  }
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener('click', () => {
+      carousel.to(idx);
+      updateActiveThumb(idx);
+    });
+  });
+
+  carouselEl.addEventListener('click', () => { carousel.next(); });
+
+  carouselEl.addEventListener('slid.bs.carousel', () => {
+    const items = Array.from(carouselEl.querySelectorAll('.carousel-item'));
+    const index = items.findIndex(it => it.classList.contains('active'));
+    if (currentImg) currentImg.style.transform = "scale(1)";
+    currentImg = carouselEl.querySelector('.carousel-item.active img');
+    updateActiveThumb(index);
+    bindZoom();
+  });
+
+  bindZoom();
+
+  // ✅ VARIANT FIX (Size/Options change updates hidden variant id)
+  const variants = {{ product.variants | json }};
+  const optionSelects = document.querySelectorAll("#product-form-{{ section.id }} .js-option");
+  const variantIdInput = document.getElementById("variant-id");
+  const addBtn = document.getElementById("add-to-cart-btn");
+
+  function getSelectedOptions() {
+    return Array.from(optionSelects).map(s => s.value);
+  }
+
+  function findVariantByOptions(selected) {
+    return variants.find(v => {
+      if (!v.options) return false;
+      if (v.options.length !== selected.length) return false;
+      for (let i = 0; i < selected.length; i++) {
+        if (v.options[i] !== selected[i]) return false;
+      }
+      return true;
+    });
+  }
+
+  function onOptionsChange() {
+    const selected = getSelectedOptions();
+    const variant = findVariantByOptions(selected);
+
+    if (!variant) {
+      variantIdInput.value = "";
+      addBtn.disabled = true;
+      addBtn.textContent = "Unavailable";
+      return;
+    }
+
+    variantIdInput.value = variant.id;
+
+    if (variant.available) {
+      addBtn.disabled = false;
+      addBtn.textContent = "Add to cart";
+    } else {
+      addBtn.disabled = true;
+      addBtn.textContent = "Sold out";
+    }
+  }
+
+  optionSelects.forEach(s => s.addEventListener("change", onOptionsChange));
+  onOptionsChange();
+});
+</script>

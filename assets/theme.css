@@ -1,0 +1,312 @@
+/* ========================= */
+/* BASE                      */
+/* ========================= */
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.logo { 
+  font-weight: 800; 
+  letter-spacing: .04em; 
+}
+
+.nav-link { 
+  opacity: .95; 
+  color: #fff !important;           /* categories in white */
+  text-decoration: none !important;
+}
+.nav-link:hover { 
+  opacity: 1; 
+  color: #fff !important;           /* keep white on hover */
+  text-decoration: underline; 
+}
+
+.price { 
+  font-size: 1.2rem; 
+  font-weight: 800; 
+  margin: .25rem 0; 
+}
+.old-price { 
+  text-decoration: line-through; 
+  color: #6b7280; 
+  font-size: .95rem; 
+}
+.footer-col h5 { font-weight: 700; }
+.hero { background: #f8f9fa; }
+.rating .bi-star-fill { color: #f59e0b; }
+.rating .bi-star { color: #e5e7eb; }
+.category-title { font-weight: 700; color: #374151; }
+
+/* ========================= */
+/* TOP BAR (PROMOTION)       */
+/* ========================= */
+.top-promo {
+  background: #fff !important;     /* white background */
+  color: #000 !important;          /* black text */
+  font-weight: 600;
+  border-bottom: 1px solid #ddd;
+}
+
+/* ========================= */
+/* SHORTCUTS (HEADER)        */
+/* ========================= */
+.shortcut,
+.trigger {
+  color: #fff !important;          /* always white */
+  opacity: .95;
+  text-decoration: none !important;
+  font-weight: 500;
+}
+.shortcut:hover,
+.trigger:hover { 
+  color: #fff !important; 
+  opacity: 1;
+  text-decoration: none !important;
+}
+.shortcut .bi,
+.trigger .bi {
+  font-size: 1.3rem;                /* larger icons */
+  line-height: 1;
+}
+
+/* Non-clickable icons (hover only) */
+.trigger { 
+  cursor: default; 
+  user-select: none; 
+}
+
+/* ========================= */
+/* HEADER DROPDOWNS          */
+/* ========================= */
+.menu-item { position: relative; }
+
+.menu-item .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  color: #000;
+  padding: 15px;
+  min-width: 240px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 999;
+}
+
+/* keep open while hovering item or trigger */
+.menu-item:hover .dropdown,
+.menu-item .trigger:hover + .dropdown {
+  display: block;
+}
+
+.menu-item .dropdown a {
+  display: block;
+  color: #000;
+  text-decoration: none;
+  margin: 5px 0;
+}
+.menu-item .dropdown a:hover { text-decoration: underline; }
+.menu-item .dropdown p { margin: 5px 0; font-size: 0.9rem; }
+.menu-item .dropdown small { display: block; margin-top: 8px; color: #666; font-size: 0.8rem; }
+
+/* ========================= */
+/* SEARCH (field + icon)     */
+/* ========================= */
+.search-wrap {
+  border-radius: 12px;               /* global rounded corners */
+  position: relative;
+  overflow: visible !important;      /* do NOT cut predictive dropdown */
+}
+.search-input {
+  background: #fff !important;     
+  border: 1px solid #ccc !important;
+  color: #000 !important;
+  border-right: 0 !important;        /* remove middle line */
+  border-radius: 12px 0 0 12px !important;  /* left rounded corner */
+}
+.search-input::placeholder { color: #666 !important; }
+
+.btn-search {
+  background: #fff !important;     
+  border: 1px solid #ccc !important;
+  border-left: 0 !important;         /* remove middle line */
+  color: #000 !important;           
+  border-radius: 0 12px 12px 0 !important;  /* right rounded corner */
+}
+.btn-search:hover { background: #f0f0f0 !important; color: #000 !important; }
+
+/* Predictive search */
+.predictive-search-wrapper { position: relative !important; }
+.predictive-results{
+  position:absolute; top:100%; left:0; right:0;
+  margin-top:.5rem; background:#fff; color:#111;
+  border-radius:12px; box-shadow:0 18px 50px rgba(0,0,0,.2);
+  z-index:1050; max-height:70vh; overflow:auto; padding:.5rem 0;
+}
+.predictive-section + .predictive-section { border-top:1px solid #eee; }
+.predictive-title{ font-size:.75rem; letter-spacing:.08em; font-weight:700; color:#888; padding:.5rem 1rem; }
+.predictive-list{ list-style:none; margin:0; padding:0; }      /* no bullets */
+.predictive-item{}
+.predictive-link{ display:flex; gap:.75rem; align-items:center; padding:.6rem 1rem; color:inherit; text-decoration:none; }
+.predictive-link:hover, .predictive-link:focus{ background:#f6f6f6; outline:none; }
+.predictive-thumb{ width:48px; height:48px; border-radius:6px; background:#f3f3f3; object-fit:contain; }
+.predictive-text{ display:flex; flex-direction:column; line-height:1.2; }
+.predictive-product-title{ font-weight:600; }
+.predictive-price{ font-size:.9rem; opacity:.95; margin-top:.15rem; }
+.predictive-empty{ padding:1rem 1.25rem; }
+
+/* ========================= */
+/* "LOGIN" BUTTON (account)  */
+/* ========================= */
+.menu-item .dropdown .btn {
+  background: #000 !important;   /* black background */
+  color: #fff !important;        /* white text */
+  border: none;
+}
+.menu-item .dropdown .btn:hover {
+  background: #fff !important;   /* white background on hover */
+  color: #000 !important;        /* black text */
+  border: 1px solid #000;
+}
+
+/* ========================= */
+/* MAIN MENU: +categories    */
+/* ========================= */
+
+/* scope nav (doesn't affect top shortcuts) */
+.main-nav .menu-item { position: relative; }
+
+/* invisible bridge to prevent hover gap */
+.main-nav .menu-item::after{
+  content:"";
+  position:absolute;
+  left:0; right:0;
+  top:100%;
+  height:12px;            /* keeps hover alive */
+}
+
+/* dropdown: smooth show/hide */
+.main-nav .menu-item .dropdown{
+  display: block !important;     
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  background: #fff;
+  color: #000;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.20);
+  padding: .75rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  z-index: 1000;
+}
+
+/* show smoothly while hover/focus */
+.main-nav .menu-item:hover .dropdown,
+.main-nav .menu-item:focus-within .dropdown{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.main-nav .menu-item .dropdown .dropdown-link {
+  display: block;
+  padding: .6rem 1rem;
+  color: #000;
+  text-decoration: none;
+}
+.main-nav .menu-item .dropdown .dropdown-link:hover {
+  background: #f6f6f6;
+  text-decoration: none;
+}
+
+/* the text “+ categories” is not a link */
+.main-nav .menu-item .trigger{
+  cursor: default;
+}
+
+/* ====== Unified vertical rhythm for content pages ====== */
+.page .rte.page-body {
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+
+  padding-top: 1.25rem; 
+}
+
+/* 1) Reset margins */
+.page .rte.page-body > * {
+  margin: 0;
+}
+
+/* 2) Consistent gap between siblings */
+.page .rte.page-body > * + * {
+  margin-top: var(--space-md);
+}
+
+/* 3) Titles – consistent sizing */
+.page .rte.page-body h1 {
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.page .rte.page-body h2 {
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.page .rte.page-body h3 {
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-xs);
+}
+
+/* spacing after any title */
+.page .rte.page-body h1 + *,
+.page .rte.page-body h2 + *,
+.page .rte.page-body h3 + * {
+  margin-top: var(--space-lg);
+}
+
+/* Lists */
+.page .rte.page-body ul,
+.page .rte.page-body ol {
+  padding-left: 1.25rem;
+}
+
+.page .rte.page-body li + li {
+  margin-top: .35rem;
+}
+
+/* 4) Remove empty paragraphs */
+.page .rte.page-body p:empty {
+  display: none;
+}
+.page .rte.page-body p > br:only-child {
+  display: none;
+}
+
+/* Force price hiding in autocomplete */
+.predictive-dropdown .predictive-price,
+.predictive-dropdown .price,
+.predictive-dropdown .old-price {
+  display: none !important;
+}
+

@@ -1,0 +1,135 @@
+<section class="container my-4">
+  <h1 class="h4">{{ 'cart.title' | t }}</h1>
+
+  <form action="{{ routes.cart_url }}" method="post" novalidate>
+    <div class="table-responsive bg-white border rounded">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>{{ 'cart.product' | t }}</th>
+            <th>{{ 'cart.price' | t }}</th>
+            <th style="width:130px">{{ 'cart.qty' | t }}</th>
+            <th>{{ 'cart.total' | t }}</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in cart.items %}
+            <tr>
+              <td>
+                <a class="text-decoration-none" href="{{ item.url }}">{{ item.product.title }}</a>
+                {% if item.variant.title != 'Default Title' %}
+                  <div class="text-muted small">{{ item.variant.title }}</div>
+                {% endif %}
+              </td>
+
+              <td>{% render 'price', price: item.final_price %}</td>
+
+              <td>
+                <!-- ✅ AJAX qty -->
+                <input
+                  class="form-control js-cart-qty"
+                  type="number"
+                  min="0"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  data-line="{{ forloop.index }}">
+              </td>
+
+              <!-- ✅ Line total updates instantly -->
+              <td>
+                <span class="js-line-total" data-line="{{ forloop.index }}">
+                  {% render 'price', price: item.final_line_price %}
+                </span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <a class="btn btn-outline-dark" href="{{ routes.all_products_collection_url }}">
+        {{ 'cart.continue' | t }}
+      </a>
+
+      <div class="text-end">
+        <div class="mb-2">
+          {{ 'cart.subtotal' | t }}:
+          <span id="cart-subtotal">{% render 'price', price: cart.total_price %}</span>
+        </div>
+
+        <button class="btn btn-dark" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </div>
+  </form>
+
+  {% schema %}
+  {
+    "name": "Main Cart",
+    "settings": []
+  }
+  {% endschema %}
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const moneyFormat = {{ shop.money_format | json }};
+
+  function formatMoney(cents) {
+    const value = (cents / 100).toFixed(2);
+
+    return moneyFormat
+      .replace(/\{\{\s*amount\s*\}\}/g, value)
+      .replace(/\{\{\s*amount_no_decimals\s*\}\}/g, String(Math.round(cents / 100)))
+      .replace(/\{\{\s*amount_with_comma_separator\s*\}\}/g, value.replace('.', ','))
+      .replace(/\{\{\s*amount_no_decimals_with_comma_separator\s*\}\}/g, String(Math.round(cents / 100)));
+  }
+
+  // Keep the SAME visual style as {% render 'price' %} output
+  function wrapPrice(htmlMoney) {
+    return `
+      <span class="price">
+        <span class="price-item price-item--regular">${htmlMoney}</span>
+      </span>
+    `;
+  }
+
+  async function refreshCartUI() {
+    const res = await fetch("/cart.js", { headers: { "Accept": "application/json" } });
+    const cart = await res.json();
+
+    // Update each line total (same style)
+    cart.items.forEach((item, idx) => {
+      const line = idx + 1;
+      const el = document.querySelector(`.js-line-total[data-line="${line}"]`);
+      if (el) el.innerHTML = wrapPrice(formatMoney(item.final_line_price));
+    });
+
+    // Update subtotal (same style)
+    const subtotalEl = document.getElementById("cart-subtotal");
+    if (subtotalEl) subtotalEl.innerHTML = wrapPrice(formatMoney(cart.total_price));
+  }
+
+  async function changeLineQuantity(line, quantity) {
+    await fetch("/cart/change.js", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ line, quantity })
+    });
+    await refreshCartUI();
+  }
+
+  let t = null;
+  document.querySelectorAll(".js-cart-qty").forEach(input => {
+    input.addEventListener("input", () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const line = Number(input.dataset.line);
+        const qty = Math.max(0, parseInt(input.value || "0", 10));
+        changeLineQuantity(line, qty);
+      }, 250);
+    });
+  });
+});
+</script>

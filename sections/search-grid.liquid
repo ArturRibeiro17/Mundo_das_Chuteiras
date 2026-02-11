@@ -1,0 +1,168 @@
+<section class="container my-4">
+  <div class="row g-4">
+
+    {%- comment -%} ========= LEFT SIDE (FILTERS) ========= {%- endcomment -%}
+    <aside class="col-12 col-md-3">
+      <div class="p-3 border rounded bg-white">
+        <form id="SearchFilterForm" action="{{ routes.search_url }}" method="get">
+          <input type="hidden" name="q" value="{{ search.terms | escape }}">
+          <input type="hidden" name="type" value="product">
+          <input type="hidden" name="options[prefix]" value="last">
+
+          <div class="mb-3">
+            <div class="fw-semibold mb-1">{{ 'product.in_stock' | t }}</div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox"
+                     id="inStock" name="in_stock" value="1"
+                     {% if params.in_stock == '1' %}checked{% endif %}>
+              <label class="form-check-label" for="inStock">
+                {{ 'product.in_stock' | t }}
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="fw-semibold mb-1">{{ 'collection.price' | t | default: 'Price' }}</div>
+            <div class="d-flex gap-2">
+              <input class="form-control" type="number" min="0" step="1"
+                     name="min" placeholder="Min"
+                     {% if params.min %}value="{{ params.min | escape }}"{% endif %}>
+              <input class="form-control" type="number" min="0" step="1"
+                     name="max" placeholder="Max"
+                     {% if params.max %}value="{{ params.max | escape }}"{% endif %}>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100">
+            {{ 'collection.apply' | t }}
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    {%- comment -%} ========= RIGHT SIDE ========= {%- endcomment -%}
+    <div class="col-12 col-md-9">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="h4 m-0">
+          Results for <span class="fw-semibold">"{{ search.terms | escape }}"</span>
+        </h1>
+
+        <form method="get" class="d-inline">
+          <input type="hidden" name="q" value="{{ search.terms | escape }}">
+          <input type="hidden" name="type" value="product">
+          <input type="hidden" name="options[prefix]" value="last">
+          {% if params.in_stock %}<input type="hidden" name="in_stock" value="{{ params.in_stock | escape }}">{% endif %}
+          {% if params.min %}<input type="hidden" name="min" value="{{ params.min | escape }}">{% endif %}
+          {% if params.max %}<input type="hidden" name="max" value="{{ params.max | escape }}">{% endif %}
+
+          <label class="me-2">{{ 'search.sort_by' | t | default: 'Sort by' }}</label>
+          <select name="sort_by" class="form-select d-inline-block w-auto" onchange="this.form.submit()">
+            <option value="relevance" {% if params.sort_by == nil or params.sort_by == 'relevance' %}selected{% endif %}>Relevance</option>
+            <option value="price-ascending" {% if params.sort_by == 'price-ascending' %}selected{% endif %}>Price ↑</option>
+            <option value="price-descending" {% if params.sort_by == 'price-descending' %}selected{% endif %}>Price ↓</option>
+            <option value="title-ascending" {% if params.sort_by == 'title-ascending' %}selected{% endif %}>Title A–Z</option>
+            <option value="title-descending" {% if params.sort_by == 'title-descending' %}selected{% endif %}>Title Z–A</option>
+          </select>
+        </form>
+      </div>
+
+      {%- comment -%} Pre-calculation for filters in the loop {%- endcomment -%}
+      {% assign min_cents = params.min | times: 100 %}
+      {% assign max_cents = params.max | times: 100 %}
+      {% assign want_stock = params.in_stock %}
+
+      <div class="row g-3">
+        {%- assign shown = 0 -%}
+
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {%- assign product = item -%}
+
+            {%- assign pass = true -%}
+            {%- if want_stock == '1' and product.available != true -%}
+              {%- assign pass = false -%}
+            {%- endif -%}
+            {%- if params.min and product.price < min_cents -%}
+              {%- assign pass = false -%}
+            {%- endif -%}
+            {%- if params.max and product.price > max_cents -%}
+              {%- assign pass = false -%}
+            {%- endif -%}
+
+            {%- if pass -%}
+              {%- assign shown = shown | plus: 1 -%}
+
+              {%- assign first_media = product.featured_media -%}
+              {%- assign second_media = product.media[1] -%}
+
+              <div class="col-12 col-sm-6 col-lg-4">
+                <a href="{{ product.url }}"
+                   class="text-decoration-none text-dark d-block border rounded bg-white overflow-hidden h-100 product-card">
+                  <div class="card-media">
+
+                    {% if first_media %}
+                      {% assign fm_w = 800 %}
+                      {% assign fm_h = first_media.height | times: fm_w | divided_by: first_media.width | round %}
+                      <img class="img--primary"
+                           src="{{ first_media | image_url: width: fm_w }}"
+                           alt="{{ product.title | escape }}"
+                           width="{{ fm_w }}"
+                           height="{{ fm_h }}"
+                           loading="lazy">
+                    {% endif %}
+
+                    {% if second_media %}
+                      {% assign sm_w = 800 %}
+                      {% assign sm_h = second_media.height | times: sm_w | divided_by: second_media.width | round %}
+                      <img class="img--secondary"
+                           src="{{ second_media | image_url: width: sm_w }}"
+                           alt="{{ product.title | escape }}"
+                           width="{{ sm_w }}"
+                           height="{{ sm_h }}"
+                           loading="lazy">
+                    {% endif %}
+
+                    <div class="position-absolute top-0 start-0 p-2 d-flex gap-2">
+                      {% render 'badges', product: product %}
+                    </div>
+                  </div>
+
+                  <div class="p-3">
+                    <div class="fw-bold">{{ product.title }}</div>
+                    {% render 'rating', product: product %}
+                    {% render 'price',  product: product %}
+                  </div>
+                </a>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if search.performed and shown == 0 -%}
+        <p class="text-muted mt-3">
+          {{ 'search.no_results' | t | default: 'No products found.' }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Grid",
+  "settings": []
+}
+{% endschema %}
+
+<style>
+  /* Same hover effect as collection grid */
+  .product-card .card-media { position: relative; background:#f3f3f3; }
+  .product-card .card-media .img--primary,
+  .product-card .card-media .img--secondary{
+    display:block; width:100%; height:auto; transition:opacity .25s ease;
+  }
+  .product-card .card-media .img--secondary{ position:absolute; inset:0; opacity:0; }
+  .product-card:hover .card-media .img--secondary{ opacity:1; }
+  .product-card:hover .card-media .img--primary{ opacity:0; }
+</style>

@@ -1,0 +1,79 @@
+<section class="page">
+  <div class="page-content">
+    <div class="rte page-body">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+<style>
+/* Page wrapper: no artificial limits */
+.page {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Central container – controls “comfortable” text width */
+.page-content {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0; /* no side padding to allow wide images */
+}
+
+/* Rich text body (RTE) – centered and width-limited */
+.page .rte.page-body {
+  max-width: 1200px;          /* comfortable text width */
+  width: 100%;
+  margin: 0 auto;             /* center horizontally */
+  padding: 0;
+}
+
+/* Headings inside the content: centered */
+.page .rte.page-body h1,
+.page .rte.page-body h2,
+.page .rte.page-body h3 {
+  text-align: center;
+}
+
+/* Special style for the FIRST h1 (page title) */
+.page .rte.page-body h1:first-child {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-top: 36px; 
+  margin-bottom: 28px;
+}
+
+/* H2 – also styled and centered */
+.page .rte.page-body h2 {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 32px auto 22px;
+  text-align: center;
+}
+
+/* Images: centered and responsive */
+.page .rte.page-body img {
+  display: block;
+  height: auto;
+  width: 100%;
+  max-width: 1200px;          /* same width as text */
+  margin: 0 auto;
+}
+
+/* First image (banner) larger */
+.page .rte.page-body > *:first-child img {
+  max-width: 1400px;
+  width: 100%;
+}
+</style>
+
+{% schema %}
+{
+  "name": "Main Page",
+  "settings": []
+}
+{% endschema %}

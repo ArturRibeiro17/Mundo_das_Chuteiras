@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "announcement": {
+    "free_shipping": "Free shipping over $99 in Canada",
+    "bulk_discount": "Buy 2 boxes or more and get 10% off "
+  },
+  "topbar": {
+    "support": "Support",
+    "track": "Track order",
+    "account": "My account"
+  },
+  "search": {
+    "placeholder": "What are you looking for?",
+    "results_for": "Results for {{ terms }}",
+    "enter_terms": "Type something to search…",
+    "no_results": "No products found.",
+    "sort_by": "Sort by",
+    "suggestions": "Search suggestions",
+    "products": "Products",
+    "variants": "Variants"
+  },
+  "nav": {
+    "shop": "Shop",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "policies": "Policies",
+    "shipping": "Shipping policy",
+    "refunds": "Refund policy",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "contact": "Contact"
+  },
+  "home": {
+    "shop_now": "Shop now"
+  },
+  "collection": {
+    "filters": "Filters",
+    "apply": "Apply filters",
+    "price": "Price",
+    "availability": "Availability",
+    "in_stock": "In stock",
+    "out_of_stock": "Out of stock",
+    "sort_by": "Sort by",
+    "products": "Products"
+  },
+  "product": {
+    "add_to_cart": "Add to cart",
+    "in_stock": "In stock",
+    "out_of_stock": "Out of stock",
+    "sold_out": "Sold out",
+    "specs": "Specifications",
+    "compatibility": "Compatibility"
+  },
+  "cart": {
+    "title": "Your cart",
+    "product": "Product",
+    "price": "Price",
+    "qty": "Qty",
+    "total": "Total",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout"
+  },
+  "badges": {
+    "new": "New",
+    "featured": "Featured",
+    "sale": "Sale"
+  },
+  "general": {
+    "loading": "Loading...",
+    "clear": "Clear",
+    "apply": "Apply"
+  }
+}

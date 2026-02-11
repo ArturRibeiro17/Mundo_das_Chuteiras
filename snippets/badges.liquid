@@ -1,0 +1,37 @@
+{%- comment -%} badges.liquid {%- endcomment -%}
+{%- assign tags_str = product.tags | join: ',' | downcase -%}
+
+{%- assign show_new = false -%}
+{%- if tags_str contains 'novo' or tags_str contains 'novidade' or tags_str contains 'new' -%}
+  {%- assign show_new = true -%}
+{%- endif -%}
+
+{%- assign show_featured = false -%}
+{%- if tags_str contains 'destaque' or tags_str contains 'featured' -%}
+  {%- assign show_featured = true -%}
+{%- endif -%}
+
+{%- assign show_sale = false -%}
+{%- if product.compare_at_price_max > product.price or tags_str contains 'promoção' or tags_str contains 'promocao' or tags_str contains 'sale' -%}
+  {%- assign show_sale = true -%}
+{%- endif -%}
+
+<div class="d-flex gap-2">
+  {%- if show_new -%}
+    <span class="badge text-bg-dark badge-rounded">
+      {%- if force_en -%}New{%- else -%}{{ 'badges.new' | t: default: 'New' }}{%- endif -%}
+    </span>
+  {%- endif -%}
+
+  {%- if show_featured -%}
+    <span class="badge text-bg-secondary badge-rounded">
+      {%- if force_en -%}Featured{%- else -%}{{ 'badges.featured' | t: default: 'Featured' }}{%- endif -%}
+    </span>
+  {%- endif -%}
+
+  {%- if show_sale -%}
+    <span class="badge text-bg-danger badge-rounded">
+      {%- if force_en -%}Sale{%- else -%}{{ 'badges.sale' | t: default: 'Sale' }}{%- endif -%}
+    </span>
+  {%- endif -%}
+</div>
